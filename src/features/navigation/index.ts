@@ -1,1 +1,1 @@
-export { FOOTER_ID, PAGE_LINKS, SECTIONS } from './model/navigation';
+export { PAGE_LINKS } from './model/navigation';

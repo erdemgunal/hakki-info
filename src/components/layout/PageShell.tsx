@@ -19,7 +19,7 @@ export default function PageShell({
         <Tag
             id={id}
             className={cn(
-                'mx-auto w-full max-w-5xl px-4 sm:px-6 md:px-8 lg:px-16 pt-24 sm:pt-24 md:pt-28 pb-8 sm:pb-12 md:pb-16',
+                'mx-auto w-full max-w-5xl px-4 sm:px-6 md:px-8 lg:px-16 pt-8 sm:pt-10 md:pt-12 pb-8 sm:pb-12 md:pb-16',
                 className,
             )}
         >
