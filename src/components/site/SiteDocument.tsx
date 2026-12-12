@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import Script from 'next/script';
 import { IBM_Plex_Mono } from 'next/font/google';
-import UmamiAnalytics from '@/components/analytics/UmamiAnalytics';
 import { consoleArtScript } from '@/lib/console-art';
 import { LOCALE_TAG, type Locale } from '@/lib/i18n';
 import '@/app/globals.css';
@@ -20,7 +19,6 @@ export function SiteDocument({ locale, children }: { locale: Locale; children: R
         <html lang={LOCALE_TAG[locale]} className={mono.variable}>
             <body>
                 {children}
-                <UmamiAnalytics />
                 <Script
                     id="microsoft-clarity"
                     strategy="lazyOnload"

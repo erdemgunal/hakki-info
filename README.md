@@ -1,60 +1,26 @@
-# Hakkı Info — Personal Portfolio Site
+# hakki.info
 
-Personal website showcasing projects, blog and resume. Built with Next.js, MDX-based content, dark/light theme and responsive layout.
+My personal site: a single page in English (`/`) and Turkish (`/tr`).
+It is kept deliberately small so it needs almost no maintenance.
 
-## Features
+## How it works
 
-- **Home:** Hero, About, Education, Languages, Community, Skills, Projects sections
-- **Projects:** Project list and detail pages (case study format)
-- **Blog:** Technical and personal posts in MDX (KaTeX, code blocks, GFM)
-- **Contact:** Contact page and social links
-- **Analytics:** Umami and Microsoft Clarity integration, page view charts
-- **SEO:** Dynamic Open Graph, Twitter Card, sitemap, robots.txt
+- **Content** lives in `content/` as frontmatter-only `.mdx` files:
+  - `resume.mdx`: profile, about, experience, education, languages, skills
+  - `projects/*.mdx`: one file per project (problem / solution / result can be a paragraph or a bullet list)
+  - `tr/`: Turkish translations. Only translated fields are needed; anything missing falls back to English.
+  - `privacy.mdx`: privacy policy (English only)
+- **Code** is a handful of server components in `src/components/site/` and plain CSS in `src/app/globals.css`.
+  No UI library, no CSS framework, one dark theme, nothing fixed or sticky.
+- **Hosting:** Vercel. Node 22 or newer (see `engines` in `package.json`).
 
-## Tech Stack
-
-- **Framework:** Next.js 16 (App Router)
-- **UI:** React 19, Tailwind CSS 4, Radix UI (Dialog, Slot), shadcn-style components
-- **Content:** MDX (gray-matter frontmatter, react-markdown, rehype-pretty-code, remark-gfm, KaTeX)
-- **Fonts:** Plus Jakarta Sans (headings + body), JetBrains Mono (code)
-- **Theme:** next-themes (dark/light)
-
-## Prerequisites
-
-- Node.js 18+
-- npm (or compatible package manager)
-
-## Getting Started
-
-### Install dependencies
+## Commands
 
 ```bash
-npm install
+npm ci          # install exact versions from package-lock.json
+npm run dev     # http://localhost:3000
+npm run build   # production build
+npm run lint
 ```
 
-### Run development server
-
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-### Production build
-
-```bash
-npm run build
-npm start
-```
-
-## Scripts
-
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Start development server |
-| `npm run build` | Production build |
-| `npm start` | Start production server |
-| `npm run lint` | Run ESLint |
-| `npm run lint:fix` | Run ESLint with auto-fix |
-| `npm run check-updates` | List outdated packages |
-| `npm run update-deps` | Update and reinstall dependencies |
+Use npm only (no pnpm/yarn): the lockfile and `overrides` are npm's.
