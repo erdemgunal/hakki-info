@@ -10,6 +10,7 @@ import { PageShell } from '@/components/layout';
 import ExternalLinkIcon from '@/components/icon/ExternalLinkIcon';
 import ArrowLeftIcon from '@/components/icon/ArrowLeftIcon';
 import { renderBadges, renderTechStackBadges } from '@/lib/badge-utils';
+import { BulletText } from '@/components/ui-widgets/BulletText';
 
 export async function generateStaticParams() {
     const slugs = await getProjectSlugs();
@@ -111,7 +112,7 @@ export default async function ProjectPage({ params }: ProjectPageParams) {
                         <div className="grid gap-4 sm:gap-6 grid-cols-1 md:grid-cols-2">
                             {project.images.map((src, index) => (
                                 <div
-                                    key={index}
+                                    key={src}
                                     className="relative aspect-video sm:aspect-16/10 rounded-lg border border-border overflow-hidden bg-muted"
                                 >
                                     <Image
@@ -134,25 +135,19 @@ export default async function ProjectPage({ params }: ProjectPageParams) {
                         <h2 className="text-base sm:text-lg font-semibold text-foreground mb-2">
                             Problem
                         </h2>
-                        <p className="text-muted-foreground leading-relaxed">
-                            {project.problem}
-                        </p>
+                        <BulletText content={project.problem} className="text-muted-foreground" />
                     </div>
                     <div>
                         <h2 className="text-base sm:text-lg font-semibold text-foreground mb-2">
                             Solution
                         </h2>
-                        <p className="text-muted-foreground leading-relaxed">
-                            {project.solution}
-                        </p>
+                        <BulletText content={project.solution} className="text-muted-foreground" />
                     </div>
                     <div>
                         <h2 className="text-base sm:text-lg font-semibold text-foreground mb-2">
                             Result
                         </h2>
-                        <p className="text-muted-foreground leading-relaxed">
-                            {project.result}
-                        </p>
+                        <BulletText content={project.result} className="text-muted-foreground" />
                     </div>
                 </section>
 
