@@ -8,13 +8,8 @@ import { SiteFooter } from './SiteFooter';
 
 type SectionKey = keyof Dictionary['sections'];
 
-/** Sections in page order; the nav links to the same ids. */
 const NAV_SECTIONS: SectionKey[] = ['about', 'projects', 'experience', 'skills', 'contact'];
 
-/**
- * The whole site on one page: plain HTML in document flow, no fixed or sticky elements.
- * Server component, so the page ships almost no JavaScript.
- */
 export async function HomePage({ locale }: { locale: Locale }) {
     const t = DICTIONARIES[locale];
     const [resume, projects] = await Promise.all([getResume(locale), getProjects(locale)]);
@@ -24,7 +19,6 @@ export async function HomePage({ locale }: { locale: Locale }) {
         <>
             <header className="site-header">
                 <p className="lang-switch">
-                    {/* Each language has its own root layout, so this link does a full page load. */}
                     <Link href={LOCALE_PATH[alternate]} hrefLang={alternate} lang={alternate}>
                         {DICTIONARIES[alternate].languageName}
                     </Link>
@@ -138,7 +132,6 @@ function ProjectEntry({ t, project }: { t: Dictionary; project: ProjectData }) {
     );
 }
 
-/** Groups consecutive roles held in the same organization under one entry. */
 function groupByOrganization(items: NonNullable<ResumeData['community']>['items']) {
     const groups: Array<{ title: string; roles: typeof items }> = [];
     for (const item of items) {
@@ -174,7 +167,7 @@ function ExperienceSection({ id, t, resume }: { id: string; t: Dictionary; resum
             <ul>
                 {resume.education.items.map((edu) => (
                     <li key={`${edu.school}-${edu.degree}`}>
-                        {edu.degree}, {edu.school} <span className="muted">({edu.start} – {edu.end})</span>
+                        {edu.degree}, {edu.school} <span className="muted">({edu.start} - {edu.end})</span>
                     </li>
                 ))}
             </ul>
@@ -183,7 +176,7 @@ function ExperienceSection({ id, t, resume }: { id: string; t: Dictionary; resum
             <ul>
                 {resume.languages.items.map((language) => (
                     <li key={language.name}>
-                        {language.name} <span className="muted">– {language.level}</span>
+                        {language.name} <span className="muted">- {language.level}</span>
                     </li>
                 ))}
             </ul>

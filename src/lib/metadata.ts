@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import seo from '@/config/seo.json';
 import { DICTIONARIES, LOCALE_PATH, LOCALE_TAG, type Locale } from '@/lib/i18n';
 
-/** Site-wide metadata for one language, with hreflang links to the other. */
 export function localeMetadata(locale: Locale): Metadata {
     const t = DICTIONARIES[locale];
     return {

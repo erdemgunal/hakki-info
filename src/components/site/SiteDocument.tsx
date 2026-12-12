@@ -13,7 +13,6 @@ const mono = IBM_Plex_Mono({
     display: 'swap',
 });
 
-/** The <html> shell shared by every root layout (one per language). */
 export function SiteDocument({ locale, children }: { locale: Locale; children: ReactNode }) {
     return (
         <html lang={LOCALE_TAG[locale]} className={mono.variable}>

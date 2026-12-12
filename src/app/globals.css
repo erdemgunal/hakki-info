@@ -1,8 +1,3 @@
-/*
- * One dark theme, plain document flow, nothing fixed or sticky.
- * Styled like an old personal home page: monospace text, underlined links, dashed rules.
- */
-
 :root {
     color-scheme: dark;
 
@@ -42,7 +37,6 @@ body {
     color: var(--bg);
 }
 
-/* Links */
 a {
     color: var(--link);
     text-decoration: underline;
@@ -186,7 +180,6 @@ code {
     border-top: 1px dotted var(--rule);
 }
 
-/* Keep the floated portrait inside the about section */
 section::after {
     content: '';
     display: table;

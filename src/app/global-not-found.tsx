@@ -3,11 +3,10 @@ import Link from 'next/link';
 import { SiteDocument } from '@/components/site/SiteDocument';
 
 export const metadata: Metadata = {
-    title: '404 – Page not found',
+    title: '404 - Page not found',
     description: 'The page you are looking for does not exist.',
 };
 
-/** Shown for any URL that matches no route (the app has one root layout per language). */
 export default function GlobalNotFound() {
     return (
         <SiteDocument locale="en">

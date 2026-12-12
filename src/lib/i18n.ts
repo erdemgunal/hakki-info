@@ -1,13 +1,11 @@
 export const LOCALES = ['en', 'tr'] as const;
 export type Locale = (typeof LOCALES)[number];
 
-/** URL of the home page for each locale. English lives at the root. */
 export const LOCALE_PATH: Record<Locale, string> = {
     en: '/',
     tr: '/tr',
 };
 
-/** BCP 47 tag used for <html lang> and date/number formatting. */
 export const LOCALE_TAG: Record<Locale, string> = {
     en: 'en-US',
     tr: 'tr-TR',
@@ -19,7 +17,6 @@ export function otherLocale(locale: Locale): Locale {
 
 export interface Dictionary {
     meta: { title: string; description: string };
-    /** Label of the link that switches to this language, written in that language */
     languageName: string;
     sections: {
         about: string;
@@ -50,7 +47,7 @@ export interface Dictionary {
 export const DICTIONARIES: Record<Locale, Dictionary> = {
     en: {
         meta: {
-            title: 'Hakkı Erdem – Physics Student & Software Developer',
+            title: 'Hakkı Erdem - Physics Student & Software Developer',
             description:
                 'Personal website of Hakkı Erdem, a physics student at Marmara University who builds software: projects, experience and skills.',
         },
@@ -82,7 +79,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     },
     tr: {
         meta: {
-            title: 'Hakkı Erdem – Fizik Öğrencisi ve Yazılım Geliştirici',
+            title: 'Hakkı Erdem - Fizik Öğrencisi ve Yazılım Geliştirici',
             description:
                 'Marmara Üniversitesi\'nde yazılım geliştiren fizik öğrencisi Hakkı Erdem\'in kişisel sitesi: projeler, deneyim ve yetenekler.',
         },

@@ -3,7 +3,6 @@ import path from 'path';
 import matter from 'gray-matter';
 import type { Locale } from '@/lib/i18n';
 
-/** Text content that can be written either as a paragraph or as a list of bullet points */
 export type TextOrBullets = string | string[];
 
 export interface SocialLink {
@@ -23,9 +22,7 @@ export interface ResumeData {
     };
     social?: SocialLink[];
     about: {
-        /** Short intro paragraph shown above the highlights */
         description: string;
-        /** Optional bullet points shown below the description */
         highlights?: string[];
     };
     education: {
@@ -63,10 +60,6 @@ export interface ProjectData {
 const CONTENT_DIR = path.join(process.cwd(), 'content');
 const PROJECTS_DIR = path.join(CONTENT_DIR, 'projects');
 
-/**
- * English content is the source of truth. Other locales live under content/<locale>/
- * and only need the fields they translate; everything else falls back to English.
- */
 function localeDir(locale: Locale): string | null {
     return locale === 'en' ? null : path.join(CONTENT_DIR, locale);
 }
@@ -122,7 +115,6 @@ export async function getResume(locale: Locale): Promise<ResumeData> {
     return mergeTranslation(base, await readFrontmatter(path.join(dir, 'resume.mdx')));
 }
 
-/** Sort key: the last year mentioned, so "2021-2023" sorts as 2023. */
 function latestYear(year: string): number {
     const years = year.match(/\d{4}/g)?.map(Number) ?? [];
     return years.length ? Math.max(...years) : 0;
@@ -139,7 +131,6 @@ export async function getProjects(locale: Locale): Promise<ProjectData[]> {
             const translated = dir
                 ? mergeTranslation(base, await readFrontmatter(path.join(dir, 'projects', file)))
                 : base;
-            // The file name is the anchor id, so it stays stable across languages.
             return { ...translated, slug };
         }),
     );
@@ -158,7 +149,6 @@ export interface PrivacyContent {
 export async function getPrivacy(): Promise<PrivacyContent> {
     const file = await fs.readFile(path.join(CONTENT_DIR, 'privacy.mdx'), 'utf-8');
     const { data, content } = matter(file);
-    // YAML parses unquoted dates (2026-02-27) as Date objects; keep a plain YYYY-MM-DD string.
     const updated = data.updated ? new Date(data.updated).toISOString().slice(0, 10) : undefined;
     return { title: data.title, updated, body: content };
 }
