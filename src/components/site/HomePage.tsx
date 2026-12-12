@@ -51,7 +51,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
                 <ContactSection id="contact" t={t} resume={resume} />
             </main>
 
-            <SiteFooter locale={locale} name={seo.siteName} viewsPath={LOCALE_PATH[locale]} />
+            <SiteFooter locale={locale} name={seo.siteName} />
         </>
     );
 }
@@ -123,13 +123,13 @@ function ProjectEntry({ t, project }: { t: Dictionary; project: ProjectData }) {
                 <p>
                     {links.live && (
                         <>
-                            [<a href={links.live} target="_blank" rel="noopener noreferrer" data-umami-event="project-live" data-umami-event-slug={project.slug}>{t.project.site}</a>]
+                            [<a href={links.live} target="_blank" rel="noopener noreferrer">{t.project.site}</a>]
                         </>
                     )}
                     {links.live && links.github && ' '}
                     {links.github && (
                         <>
-                            [<a href={links.github} target="_blank" rel="noopener noreferrer" data-umami-event="project-source" data-umami-event-slug={project.slug}>{t.project.source}</a>]
+                            [<a href={links.github} target="_blank" rel="noopener noreferrer">{t.project.source}</a>]
                         </>
                     )}
                 </p>
@@ -219,7 +219,7 @@ function ContactSection({ id, t, resume }: { id: string; t: Dictionary; resume: 
             <ul>
                 <li>
                     {t.contact.email}:{' '}
-                    <a href={`mailto:${hero.email}`} data-umami-event="contact-email">
+                    <a href={`mailto:${hero.email}`}>
                         {hero.email}
                     </a>
                 </li>
@@ -233,8 +233,8 @@ function ContactSection({ id, t, resume }: { id: string; t: Dictionary; resume: 
                             href={item.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            data-umami-event="social-click"
-                            data-umami-event-platform={item.name}
+                           
+                           
                         >
                             {item.url.replace(/^https?:\/\//, '')}
                         </a>

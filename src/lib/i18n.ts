@@ -45,7 +45,6 @@ export interface Dictionary {
     privacy: string;
     backToHome: string;
     lastUpdated: string;
-    views: (count: string) => string;
 }
 
 export const DICTIONARIES: Record<Locale, Dictionary> = {
@@ -80,7 +79,6 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         privacy: 'privacy',
         backToHome: 'back to home',
         lastUpdated: 'Last updated',
-        views: (count) => `this page has been viewed ${count} times`,
     },
     tr: {
         meta: {
@@ -113,6 +111,5 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         privacy: 'gizlilik',
         backToHome: 'ana sayfaya dön',
         lastUpdated: 'Son güncelleme',
-        views: (count) => `bu sayfa ${count} kez görüntülendi`,
     },
 };
