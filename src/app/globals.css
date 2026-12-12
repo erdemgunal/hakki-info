@@ -64,10 +64,6 @@
         font-weight: 700;
         letter-spacing: -0.02em;
     }
-    .katex-display {
-        overflow-x: auto;
-        overflow-y: hidden;
-    }
 }
 
 @theme {
@@ -92,7 +88,6 @@
     --color-input: var(--input);
     --color-ring: var(--ring);
     --z-index-footer: 10;
-    --z-index-header: 20;
     --z-index-dropdown: 30;
     --z-index-modal: 40;
 }
@@ -100,9 +95,6 @@
 /* Custom z-index utilities (Tailwind v4 CSS-first: map theme vars to classes) */
 @utility z-footer {
     z-index: var(--z-index-footer);
-}
-@utility z-header {
-    z-index: var(--z-index-header);
 }
 @utility z-dropdown {
     z-index: var(--z-index-dropdown);
@@ -138,53 +130,4 @@
         margin-top: 1.25rem;
         margin-bottom: 1.25rem;
     }
-
-    [data-highlighted-chars] {
-        @apply rounded bg-accent/20 px-1;
-    }
-
-    .katex-display {
-        @apply my-6 overflow-x-auto overflow-y-hidden py-1;
-    }
-
-    .katex {
-        color: var(--foreground);
-    }
-}
-
-.not-prose pre {
-    counter-reset: line;
-}
-
-.not-prose pre [data-line] {
-    counter-increment: line;
-    position: relative;
-    display: block;
-    padding-left: calc(2.5rem + 12px);
-    padding-right: 20px;
-}
-
-.not-prose pre [data-line]::before {
-    content: counter(line);
-    position: absolute;
-    left: 0;
-    width: 2.5rem;
-    text-align: right;
-    padding-right: 12px;
-    font-size: 11px;
-    font-family: inherit;
-    line-height: inherit;
-    user-select: none;
-    pointer-events: none;
-    color: color-mix(in srgb, var(--muted-foreground) 20%, transparent);
-}
-
-/* Light theme: line numbers need higher contrast to be visible */
-:root:not(.dark) .not-prose pre [data-line]::before {
-    color: color-mix(in srgb, var(--muted-foreground) 65%, transparent);
-}
-
-.not-prose pre [data-highlighted-line] {
-    background-color: color-mix(in srgb, var(--accent) 6%, transparent);
-    border-left: 2px solid color-mix(in srgb, var(--accent) 50%, transparent);
 }

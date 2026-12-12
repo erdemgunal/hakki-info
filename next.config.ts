@@ -1,13 +1,6 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  async rewrites() {
-    return {
-      beforeFiles: [
-        { source: '/blog/:slug.md', destination: '/api/blog-markdown/:slug' },
-      ],
-    };
-  },
   images: {
     remotePatterns: [
       {
@@ -20,7 +13,7 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'cdn.jsdelivr.net',
         port: '',
-        // Limit to your public asset repo used by blog images
+        // Limit to the public asset repo used for site images
         pathname: '/gh/erdemgunal/hakki-info-assets@latest/**',
       },
     ],

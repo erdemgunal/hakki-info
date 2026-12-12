@@ -292,8 +292,8 @@ export async function fetchUmamiMetrics(
 
 /**
  * Fetches pageview counts per path for the whole website.
- * Used to sort blog posts by views (e.g. WEBSITE_EVENT / url_path in Umami).
- * Returns rows like [{ x: "/blog/my-post", y: 123 }, ...].
+ * Used to sort pages by views (e.g. WEBSITE_EVENT / url_path in Umami).
+ * Returns rows like [{ x: "/projects/my-project", y: 123 }, ...].
  */
 export async function fetchUmamiPathsPageviews(
     period: UmamiTimeRangeKey = 'allTime',
