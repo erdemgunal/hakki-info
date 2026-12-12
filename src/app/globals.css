@@ -1,14 +1,14 @@
 :root {
     color-scheme: dark;
 
-    --bg: #0c0c0c;
+    --bg: #161616;
     --fg: #cfcfcf;
     --fg-strong: #f2f2f2;
     --muted: #8a8a8a;
     --rule: #333333;
     --link: #7aa7ff;
     --link-visited: #b99cff;
-    --link-hover-bg: #1b2433;
+    --link-hover-bg: #22293a;
 }
 
 *,

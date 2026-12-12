@@ -4,6 +4,7 @@ import seo from '@/config/seo.json';
 import { getProjects, getResume, type ProjectData, type ResumeData } from '@/lib/content';
 import { DICTIONARIES, LOCALE_PATH, otherLocale, type Dictionary, type Locale } from '@/lib/i18n';
 import { BulletText } from './BulletText';
+import { EmailLink } from './EmailLink';
 import { SiteFooter } from './SiteFooter';
 
 type SectionKey = keyof Dictionary['sections'];
@@ -205,21 +206,18 @@ function SkillsSection({ id, t, resume }: { id: string; t: Dictionary; resume: R
 
 function ContactSection({ id, t, resume }: { id: string; t: Dictionary; resume: ResumeData }) {
     const { hero, social = [] } = resume;
-    const elsewhere = social.filter((item) => !item.url.startsWith('mailto:'));
     return (
         <section id={id} aria-labelledby={`${id}-heading`}>
             <h2 id={`${id}-heading`}>{t.sections.contact}</h2>
             <ul>
                 <li>
                     {t.contact.email}:{' '}
-                    <a href={`mailto:${hero.email}`}>
-                        {hero.email}
-                    </a>
+                    <EmailLink user={hero.email.split('@')[0]} domain={hero.email.split('@')[1]} />
                 </li>
                 <li>
                     {t.contact.location}: {hero.location}
                 </li>
-                {elsewhere.map((item) => (
+                {social.map((item) => (
                     <li key={item.name}>
                         {item.name}:{' '}
                         <a
