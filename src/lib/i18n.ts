@@ -42,6 +42,15 @@ export interface Dictionary {
     privacy: string;
     backToHome: string;
     lastUpdated: string;
+    analytics: {
+        label: string;
+        notice: string;
+        allow: string;
+        deny: string;
+        details: string;
+        turnOn: string;
+        turnOff: string;
+    };
 }
 
 export const DICTIONARIES: Record<Locale, Dictionary> = {
@@ -76,6 +85,15 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         privacy: 'privacy',
         backToHome: 'back to home',
         lastUpdated: 'Last updated',
+        analytics: {
+            label: 'Analytics choice',
+            notice: 'This site can use Google Analytics to see how visitors find it. Nothing is loaded and no cookies are set unless you allow it.',
+            allow: 'allow',
+            deny: 'no thanks',
+            details: 'details',
+            turnOn: 'turn on analytics',
+            turnOff: 'turn off analytics',
+        },
     },
     tr: {
         meta: {
@@ -108,5 +126,14 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
         privacy: 'gizlilik',
         backToHome: 'ana sayfaya dön',
         lastUpdated: 'Son güncelleme',
+        analytics: {
+            label: 'Analitik tercihi',
+            notice: 'Bu site, ziyaretçilerin siteyi nasıl bulduğunu görmek için Google Analytics kullanabilir. İzin vermezsen hiçbir şey yüklenmez ve çerez kullanılmaz.',
+            allow: 'izin ver',
+            deny: 'hayır, teşekkürler',
+            details: 'ayrıntılar',
+            turnOn: 'analitiği aç',
+            turnOff: 'analitiği kapat',
+        },
     },
 };
