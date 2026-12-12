@@ -3,6 +3,9 @@ import path from 'path';
 import matter from 'gray-matter';
 import { fetchUmamiPathsPageviews } from '@/lib/umami-api';
 
+/** Text content that can be written either as a paragraph or as a list of bullet points */
+export type TextOrBullets = string | string[];
+
 export interface ResumeData {
     hero: {
         name: string;
@@ -39,7 +42,10 @@ export interface ResumeData {
     };
     about: {
         title: string;
+        /** Short intro paragraph shown above the highlights */
         description: string;
+        /** Optional bullet points shown below the description */
+        highlights?: string[];
     };
     education: {
         title: string;
@@ -97,9 +103,9 @@ export interface ProjectData {
     title: string;
     slug: string;
     description: string;
-    problem: string;
-    solution: string;
-    result: string;
+    problem: TextOrBullets;
+    solution: TextOrBullets;
+    result: TextOrBullets;
     techStack: string[];
     label: string;
     year: string;
@@ -166,8 +172,11 @@ function projectDataToListItem(project: ProjectData | null): ProjectListItem | n
  * Used for the homepage Projects section. Falls back to all projects if Umami is not configured.
  */
 export async function getTopProjectsByViews(limit: number = 4): Promise<ProjectListItem[]> {
-    const slugs = await getProjectSlugs();
-    const pathRows = await fetchUmamiPathsPageviews('allTime', { limit: 500, revalidate: 300 });
+    const [slugs, pathRows] = await Promise.all([
+        getProjectSlugs(),
+        fetchUmamiPathsPageviews('allTime', { limit: 500, revalidate: 300 }),
+    ]);
+    const knownSlugs = new Set(slugs);
 
     const projectPathPrefix = '/projects/';
     const viewCountBySlug = new Map<string, number>();
@@ -175,7 +184,7 @@ export async function getTopProjectsByViews(limit: number = 4): Promise<ProjectL
         const p = row.x;
         if (p.startsWith(projectPathPrefix) && p.length > projectPathPrefix.length) {
             const slug = p.slice(projectPathPrefix.length).replace(/\/$/, '');
-            if (slug && slugs.includes(slug)) {
+            if (slug && knownSlugs.has(slug)) {
                 const current = viewCountBySlug.get(slug) ?? 0;
                 viewCountBySlug.set(slug, current + row.y);
             }
