@@ -1,0 +1,19 @@
+---
+# Türkçe çeviri. Eksik alanlar content/projects/soliclub-security-analysis.mdx dosyasındaki İngilizce değerden gelir.
+title: "SoliClub Güvenlik Analizi"
+description: "Marmara Üniversitesi yemekhane (SoliClub) sistemindeki kritik bir ödeme doğrulama açığının API trafiği incelenerek ve tersine mühendislikle bulunması ve sorumlu şekilde bildirilmesi."
+label: "Güvenlik"
+problem:
+  - "SoliClub ödeme akışı, istemciden gelen tutara güveniyordu"
+  - "Backend, /BKMOdemeAl_v2'ye gönderilen tutarı yemek fiyatıyla karşılaştırmıyordu"
+  - "BKM'ye bağlı kartı olan herkes istediği tutarı ödeyebiliyordu (örneğin 25 TL yerine 2,5 TL)"
+solution:
+  - "Uygulamanın trafiğini bir proxy (Charles / Proxyman) ile yakalayıp ödeme akışını takip ettim"
+  - "Sunucu tarafındaki doğrulama eksikliğini sorunu tekrar üreterek doğruladım"
+  - "Açığı sorumlu bildirim ilkesiyle üniversitenin bilgi işlem ekibine bildirdim"
+  - "Bulguyu anlatmak için bir kavram kanıtı (Next.js ve Flask) hazırladım"
+result:
+  - "Açık kapatıldı"
+  - "Gerçek etkisi görüldü: bir dönem boyunca yemekleri fiyatın onda birine ödemek mümkündü"
+  - "API analizi, tersine mühendislik ve etik güvenlik araştırması becerilerini gösteriyor"
+---
