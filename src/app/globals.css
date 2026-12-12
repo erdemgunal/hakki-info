@@ -202,3 +202,33 @@ section::after {
         height: 80px;
     }
 }
+
+/* Analytics choice */
+.consent {
+    margin: 0 0 1.5rem;
+    padding: 0 0 1rem;
+    border-bottom: 1px dashed var(--rule);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.link-button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--link);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+}
+
+.link-button:hover {
+    color: var(--fg-strong);
+    background: var(--link-hover-bg);
+}
+
+.link-button:focus-visible {
+    outline: 1px dashed var(--link);
+    outline-offset: 2px;
+}
