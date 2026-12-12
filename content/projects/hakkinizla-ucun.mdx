@@ -4,13 +4,21 @@ slug: "hakkinizla-ucun"
 description: "A flight search platform that surfaces the cheapest short-term round-trip flights from Türkiye to Europe built to catch airline promos when every minute and lira counts."
 seoTitle: "Hakkınızla Uçun – Cheap Short-Term Flight Search (Türkiye ↔ Europe)"
 seoDescription: "Automation platform that finds the cheapest 2–7 day round-trip flights from Türkiye to Europe. Filters by duration, region and price so you can grab promotional tickets fast."
-problem: "With a Schengen visa and limited time, finding affordable short getaways was manual and slow. Airline promos sold out quickly; checking multiple sites for 2–7 day round-trips from Istanbul was tedious and easy to miss."
-solution: "I built a fullstack system: a FastAPI backend that queries flight data with filters (trip duration 2–7 nights, regions, price range, dates), Redis-backed caching and dynamic facets for instant filtering. A Next.js frontend lets users search and filter results. The stack is observable (Prometheus, Grafana, Alertmanager) and deployable with Docker. What started as a local terminal tool grew into a unified search API and web app that removes manual searching and surfaces the cheapest options first."
-result: "I used it to book cheap trips to Switzerland, the Netherlands and Austria. The project proved that automation saves time and money and became the foundation for a startup. The platform now serves a unified search with facets, caching and monitoring in production."
+problem:
+  - "Finding affordable 2–7 day trips from Türkiye to Europe was slow and manual"
+  - "Airline promos sold out quickly and were easy to miss"
+solution:
+  - "FastAPI backend that filters flights by trip length, region, price and date"
+  - "Redis caching and dynamic facets for instant filtering"
+  - "Next.js frontend for searching and filtering results"
+  - "Monitoring with Prometheus, Grafana and Alertmanager; deployed with Docker"
+result:
+  - "Booked cheap trips to Switzerland, the Netherlands and Austria with it"
+  - "Proved that automation saves both time and money"
+  - "Became the foundation of a startup"
 techStack: ["Next.js", "React", "FastAPI", "Python", "PostgreSQL", "Redis", "REST APIs", "Prometheus", "Grafana", "Docker", "Vercel"]
 label: "Automation"
 year: "2024"
-images: ["/images/hakkinizlaucun/1.png"]
 links:
   live: "https://hakkinizlaucun.com"
   github: "https://github.com/erdemgunal/hakkinizla-ucun"

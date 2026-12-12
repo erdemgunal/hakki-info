@@ -4,13 +4,21 @@ slug: "teknopazar"
 description: "fullstack e-commerce site for a modem and cable adapter recycling business, with an admin panel and product wizard."
 seoTitle: "TeknoPazar – E-commerce for Recycling & Resale"
 seoDescription: "fullstack e-commerce platform for modem and cable adapter recycling and resale: product wizard, image management, JWT admin auth, PostgreSQL and AWS S3."
-problem: "A recycling business (modem and cable adapters) needed a dedicated sales website and a simple way to manage products. Generic tools were either too complex or lacked category, brand and image workflows tailored to their inventory."
-solution: "I built a fullstack Next.js 15 app with a 6-step product wizard (category, basic info, status/brand/tags, price/stock, specifications, images) and live preview, drag-and-drop image reordering and uploads to AWS S3. The admin panel uses JWT (jose), role-protected routes and Zod-validated APIs. The storefront includes category and brand browsing, search, product detail with image zoom and markdown descriptions, newsletter signup and legal pages."
-result: "The business got a single place to list and sell inventory. The wizard and Zod validation cut product-add time and input errors. S3 and the admin panel gave them control over product images and catalog without spreadsheets or external tools."
+problem:
+  - "A modem and cable adapter recycling business needed its own sales website"
+  - "Generic tools were too complex or lacked category, brand and image workflows"
+solution:
+  - "Full-stack Next.js app with a 6-step product wizard and live preview"
+  - "Drag-and-drop image ordering with uploads to AWS S3"
+  - "Admin panel with JWT auth, role-protected routes and Zod-validated APIs"
+  - "Storefront with category and brand browsing, search and product pages"
+result:
+  - "The business got one place to list and sell its inventory"
+  - "The wizard and validation cut product entry time and input errors"
+  - "Full control of catalog and images without spreadsheets"
 techStack: ["Next.js", "React", "PostgreSQL", "Tailwind CSS", "AWS S3", "Zod", "Radix UI", "React Hook Form", "TanStack Table", "JWT (jose)"]
 label: "Full Stack"
 year: "2024"
-images: ["/images/teknopazar/1.png", "/images/teknopazar/2.png", "/images/teknopazar/3.png", "/images/teknopazar/4.png", "/images/teknopazar/5.png", "/images/teknopazar/6.png"]
 links:
   live: "https://tekno-pazar.vercel.app"
   github: "https://github.com/erdemgunal/tekno-pazar"
