@@ -8,7 +8,7 @@ It is kept deliberately small so it needs almost no maintenance.
 - **Content** lives in `content/` as frontmatter-only `.mdx` files:
   - `resume.mdx`: profile, about, experience, education, languages, skills
   - `projects/*.mdx`: one file per project (problem / solution / result can be a paragraph or a bullet list)
-  - `tr/`: Turkish translations. Only translated fields are needed; anything missing falls back to English.
+  - `tr/`: Turkish translations. Only translated fields are needed. Anything missing falls back to English.
   - `privacy.mdx`: privacy policy (English only)
 - **Code** is a handful of server components in `src/components/site/` and plain CSS in `src/app/globals.css`.
   No UI library, no CSS framework, one dark theme, nothing fixed or sticky.
